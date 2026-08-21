@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { Money } from '../domain/Money';
 
 type SavingsState = {
   goal: number;
@@ -15,7 +16,10 @@ const savingsSlice = createSlice({
   initialState,
   reducers: {
     addSaving: (state, action: PayloadAction<number>) => {
-      state.saved += action.payload;
+      const currentSaved = Money.create(state.saved);
+      const saving = Money.create(action.payload);
+
+      state.saved = currentSaved.add(saving).amount;
     },
   },
 });

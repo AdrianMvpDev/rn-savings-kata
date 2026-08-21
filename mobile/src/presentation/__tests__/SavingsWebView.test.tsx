@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import savingsReducer, { addSaving } from '../../application/savingsSlice';
-import { handleSavingsWebMessage } from '../SavingsWebView';
 import { showConfirmDialog } from '@adrianmvpdev/react-native-savings';
+import { handleSavingsWebMessage } from '../../infrastructure/webview/savingsWebViewBridge';
 jest.mock('@adrianmvpdev/react-native-savings', () => ({
   __esModule: true,
   showConfirmDialog: jest.fn(),
