@@ -7,11 +7,13 @@ import { SavingsGoal } from '../../domain/SavingsGoal';
 type SavingsState = {
   goal: number;
   saved: number;
+  completed: boolean;
 };
 
 const initialState: SavingsState = {
   goal: 1000,
   saved: 0,
+  completed: false,
 };
 
 const savingsSlice = createSlice({
@@ -25,12 +27,13 @@ const savingsSlice = createSlice({
         Money.create(state.saved),
       );
 
-      const updatedGoal = MakeDeposit.execute(
+      const result = MakeDeposit.execute(
         savingsGoal,
         Money.create(action.payload),
       );
 
-      state.saved = updatedGoal.saved.amount;
+      state.saved = result.savingsGoal.saved.amount;
+      state.completed = result.completed;
     },
   },
 });
