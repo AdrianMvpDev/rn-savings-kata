@@ -4,12 +4,11 @@ import WebView, {
   type WebViewMessageEvent,
   type WebViewProps,
 } from 'react-native-webview';
-import { useDispatch, useSelector } from 'react-redux';
+
+import { useSavings } from './hooks/useSavings';
 
 import { confirmSaving } from '../infrastructure/native/savingsConfirmation';
 
-import { addSaving } from '../application/savingsSlice';
-import type { RootState } from '../application/store';
 import {
   createSavingUpdatedMessage,
   handleSavingsWebMessage,
@@ -26,8 +25,7 @@ export function SavingsWebView() {
   const webViewRef = useRef<WebView>(null);
   const isWebViewLoaded = useRef(false);
 
-  const dispatch = useDispatch();
-  const saved = useSelector((state: RootState) => state.savings.saved);
+  const { saved, addSaving } = useSavings();
 
   const sendSavedValue = useCallback(() => {
     if (!isWebViewLoaded.current) {
@@ -45,9 +43,9 @@ export function SavingsWebView() {
         return;
       }
 
-      dispatch(addSaving(amount));
+      addSaving(amount);
     },
-    [dispatch],
+    [addSaving],
   );
 
   const handleMessage = useCallback(

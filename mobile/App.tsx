@@ -2,7 +2,7 @@ import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 
-import { store } from './src/application/store';
+import { store } from './src/infrastructure/redux/store';
 import { SavingsWebView } from './src/presentation/SavingsWebView';
 
 function App() {

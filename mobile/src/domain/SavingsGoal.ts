@@ -14,4 +14,8 @@ export class SavingsGoal {
 
     return new SavingsGoal(name, target, saved);
   }
+
+  add(amount: Money): SavingsGoal {
+    return SavingsGoal.create(this.name, this.target, this.saved.add(amount));
+  }
 }

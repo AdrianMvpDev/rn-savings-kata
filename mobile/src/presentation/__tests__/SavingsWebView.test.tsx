@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import savingsReducer, { addSaving } from '../../application/savingsSlice';
+import savingsReducer, { addSaving } from '../../infrastructure/redux/savingsSlice';
 import { showConfirmDialog } from '@adrianmvpdev/react-native-savings';
 import { handleSavingsWebMessage } from '../../infrastructure/webview/savingsWebViewBridge';
 jest.mock('@adrianmvpdev/react-native-savings', () => ({
