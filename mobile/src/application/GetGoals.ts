@@ -1,11 +1,10 @@
 import type { SavingsGoal } from '../domain/SavingsGoal';
-
-export type SavingsGoalRepository = {
-  getGoals(): Promise<SavingsGoal[]>;
-};
+import type { SavingsGoalRepository } from '../domain/SavingsGoalRepository';
 
 export class GetGoals {
-  static execute(repository: SavingsGoalRepository): Promise<SavingsGoal[]> {
-    return repository.getGoals();
+  constructor(private readonly repository: SavingsGoalRepository) {}
+
+  async execute(): Promise<SavingsGoal[]> {
+    return this.repository.getGoals();
   }
 }

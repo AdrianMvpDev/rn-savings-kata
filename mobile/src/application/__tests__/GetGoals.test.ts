@@ -17,7 +17,9 @@ describe('GetGoals', () => {
       getGoals: jest.fn().mockResolvedValue(goals),
     };
 
-    const result = await GetGoals.execute(repository);
+    const useCase = new GetGoals(repository);
+
+    const result = await useCase.execute();
 
     expect(result).toEqual(goals);
     expect(repository.getGoals).toHaveBeenCalledTimes(1);

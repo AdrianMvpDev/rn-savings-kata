@@ -16,7 +16,9 @@ describe('GetGoals integration', () => {
 
     const repository = new InMemorySavingsGoalRepository(goals);
 
-    const result = await GetGoals.execute(repository);
+    const useCase = new GetGoals(repository);
+
+    const result = await useCase.execute();
 
     expect(result).toEqual(goals);
   });
