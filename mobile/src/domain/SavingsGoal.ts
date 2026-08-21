@@ -18,4 +18,8 @@ export class SavingsGoal {
   add(amount: Money): SavingsGoal {
     return SavingsGoal.create(this.name, this.target, this.saved.add(amount));
   }
+
+  get isCompleted(): boolean {
+    return this.saved.amount === this.target.amount;
+  }
 }

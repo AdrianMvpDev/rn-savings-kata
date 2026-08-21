@@ -23,4 +23,24 @@ describe('SavingsGoal', () => {
       ),
     ).toThrow();
   });
+
+  test('is completed when saved amount reaches target amount', () => {
+    const goal = SavingsGoal.create(
+      'Emergency fund',
+      Money.create(1000),
+      Money.create(1000),
+    );
+
+    expect(goal.isCompleted).toBe(true);
+  });
+
+  test('is not completed when saved amount is below target amount', () => {
+    const goal = SavingsGoal.create(
+      'Emergency fund',
+      Money.create(1000),
+      Money.create(500),
+    );
+
+    expect(goal.isCompleted).toBe(false);
+  });
 });
