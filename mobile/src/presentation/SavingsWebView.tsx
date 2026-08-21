@@ -79,6 +79,19 @@ function parseWebMessage(data: string): WebMessage | null {
   }
 }
 
+export async function handleSavingsWebMessage(
+  data: string,
+  handleAddSaving: (amount: number) => Promise<void>,
+): Promise<void> {
+  const message = parseWebMessage(data);
+
+  if (!message) {
+    return;
+  }
+
+  await handleAddSaving(message.payload.amount);
+}
+
 export function SavingsWebView() {
   const webViewRef = useRef<WebView>(null);
   const isWebViewLoaded = useRef(false);
@@ -112,13 +125,7 @@ export function SavingsWebView() {
 
   const handleMessage = useCallback(
     async (event: WebViewMessageEvent) => {
-      const message = parseWebMessage(event.nativeEvent.data);
-
-      if (!message) {
-        return;
-      }
-
-      await handleAddSaving(message.payload.amount);
+      await handleSavingsWebMessage(event.nativeEvent.data, handleAddSaving);
     },
     [handleAddSaving],
   );
