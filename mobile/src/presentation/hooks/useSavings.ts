@@ -1,10 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-import { addSaving } from '../../infrastructure/redux/savingsSlice';
-import type { RootState } from '../../infrastructure/redux/store';
+import type { AppDispatch, RootState } from '../../infrastructure/redux/store';
+
+import { addSaving } from '../../infrastructure/redux/savingsThunks';
 
 export function useSavings() {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+
   const saved = useSelector((state: RootState) => state.savings.saved);
 
   function addSavingAmount(amount: number) {

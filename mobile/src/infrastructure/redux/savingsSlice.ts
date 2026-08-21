@@ -1,8 +1,6 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
-import { MakeDeposit } from '../../application/MakeDeposit';
-import { Money } from '../../domain/Money';
-import { SavingsGoal } from '../../domain/SavingsGoal';
+import { addSaving } from './savingsThunks';
 
 type SavingsState = {
   goal: number;
@@ -19,24 +17,13 @@ const initialState: SavingsState = {
 const savingsSlice = createSlice({
   name: 'savings',
   initialState,
-  reducers: {
-    addSaving: (state, action: PayloadAction<number>) => {
-      const savingsGoal = SavingsGoal.create(
-        'Savings',
-        Money.create(state.goal),
-        Money.create(state.saved),
-      );
-
-      const result = MakeDeposit.execute(
-        savingsGoal,
-        Money.create(action.payload),
-      );
-
-      state.saved = result.savingsGoal.saved.amount;
-      state.completed = result.completed;
-    },
+  reducers: {},
+  extraReducers: builder => {
+    builder.addCase(addSaving.fulfilled, (state, action) => {
+      state.saved = action.payload.saved;
+      state.completed = action.payload.completed;
+    });
   },
 });
 
-export const { addSaving } = savingsSlice.actions;
 export default savingsSlice.reducer;

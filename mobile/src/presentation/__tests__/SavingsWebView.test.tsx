@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import savingsReducer, { addSaving } from '../../infrastructure/redux/savingsSlice';
+import savingsReducer from '../../infrastructure/redux/savingsSlice';
+import { addSaving } from '../../infrastructure/redux/savingsThunks';
 import { showConfirmDialog } from '@adrianmvpdev/react-native-savings';
 import { handleSavingsWebMessage } from '../../infrastructure/webview/savingsWebViewBridge';
 jest.mock('@adrianmvpdev/react-native-savings', () => ({
@@ -35,7 +36,7 @@ test('shows confirmation before adding a saving', async () => {
     });
 
     if (confirmed) {
-      store.dispatch(addSaving(amount));
+      await store.dispatch(addSaving(amount));
     }
   };
 
@@ -72,7 +73,7 @@ test('does not add the saving when confirmation is rejected', async () => {
     });
 
     if (confirmed) {
-      store.dispatch(addSaving(amount));
+      await store.dispatch(addSaving(amount));
     }
   };
 
