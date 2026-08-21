@@ -1,58 +1,65 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Savings</title>
-</head>
-<body>
-  <main>
-    <h1>Savings goal</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savings</title>
+  </head>
 
-    <p id="goal">Goal: €1,000</p>
-    <p id="saved">Saved: €0</p>
+  <body>
+    <main>
+      <h1>Savings goal</h1>
 
-    <label for="amount">Amount</label>
-    <input id="amount" type="number" min="1" step="1" />
+      <p id="goal">Goal: €1,000</p>
+      <p id="saved">Saved: €0</p>
 
-    <button id="add">Add saving</button>
-  </main>
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" min="1" step="1" />
 
-  <script>
-    const amountInput = document.getElementById('amount');
-    const savedElement = document.getElementById('saved');
-    const addButton = document.getElementById('add');
+      <button id="add" type="button">Add saving</button>
+    </main>
 
-    addButton.addEventListener('click', () => {
-      const amount = Number(amountInput.value);
+    <script>
+      const amountInput = document.getElementById("amount");
+      const savedElement = document.getElementById("saved");
+      const addButton = document.getElementById("add");
 
-      if (!amount || amount <= 0) {
-        return;
-      }
+      function addSaving() {
+        const amount = Number(amountInput.value);
 
-      window.ReactNativeWebView?.postMessage(
-        JSON.stringify({
-          type: 'ADD_SAVING',
-          payload: {
-            amount,
-          },
-        })
-      );
-
-      amountInput.value = '';
-    });
-
-    window.addEventListener('message', (event) => {
-      try {
-        const message = JSON.parse(event.data);
-
-        if (message.type === 'SAVING_UPDATED') {
-          savedElement.textContent = `Saved: �${message.payload.saved}`;
+        if (!Number.isFinite(amount) || amount <= 0) {
+          return;
         }
-      } catch {
-        // Ignore invalid messages.
+
+        window.ReactNativeWebView?.postMessage(
+          JSON.stringify({
+            type: "ADD_SAVING",
+            payload: {
+              amount,
+            },
+          }),
+        );
+
+        amountInput.value = "";
       }
-    });
-  </script>
-</body>
+
+      function handleReactNativeMessage(event) {
+        try {
+          const message = JSON.parse(event.data);
+
+          if (
+            message?.type === "SAVING_UPDATED" &&
+            typeof message?.payload?.saved === "number"
+          ) {
+            savedElement.textContent = `Saved: €${message.payload.saved}`;
+          }
+        } catch {
+          return;
+        }
+      }
+
+      addButton.addEventListener("click", addSaving);
+      document.addEventListener("message", handleReactNativeMessage);
+    </script>
+  </body>
 </html>
