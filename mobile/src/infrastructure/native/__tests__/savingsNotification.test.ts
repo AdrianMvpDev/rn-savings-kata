@@ -1,9 +1,11 @@
-import { notifySavingsGoalCompleted } from '../savingsNotification';
+import { NativeSavingsNotification } from '../savingsNotification';
 
-describe('notifySavingsGoalCompleted', () => {
+describe('NativeSavingsNotification', () => {
   test('notifies when a savings goal is completed', async () => {
+    const notification = new NativeSavingsNotification();
+
     await expect(
-      notifySavingsGoalCompleted('Emergency fund'),
+      notification.notifyGoalCompleted('Emergency fund'),
     ).resolves.toBeUndefined();
   });
 });

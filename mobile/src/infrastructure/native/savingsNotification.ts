@@ -1,6 +1,7 @@
-export async function notifySavingsGoalCompleted(
-  goalName: string,
-): Promise<void> {
-  // Native notification implementation
-  console.log(`Savings goal completed: ${goalName}`);
+import type { SavingsNotification } from '../../application/SavingsNotification';
+
+export class NativeSavingsNotification implements SavingsNotification {
+  async notifyGoalCompleted(goalName: string): Promise<void> {
+    console.log(`Savings goal completed: ${goalName}`);
+  }
 }
