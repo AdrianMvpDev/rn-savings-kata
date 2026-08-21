@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet } from 'react-native';
 import WebView, {
   type WebViewMessageEvent,
   type WebViewProps,
 } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { showConfirmDialog } from '@adrianmvpdev/react-native-savings';
 
 import { addSaving } from '../application/savingsSlice';
 import type { RootState } from '../application/store';
@@ -30,7 +32,7 @@ type WebViewWithRef = React.ForwardRefExoticComponent<
 >;
 
 const WebViewComponent = WebView as unknown as WebViewWithRef;
-const WEB_APP_URL = 'http://10.0.2.2:3000';
+const SAVINGS_WEB_URL = 'http://10.0.2.2:3000';
 
 function createSavingUpdatedMessage(saved: number): string {
   const message: SavingUpdatedMessage = {
@@ -84,17 +86,7 @@ export function SavingsWebView() {
   const dispatch = useDispatch();
   const saved = useSelector((state: RootState) => state.savings.saved);
 
-  const handleMessage = (event: WebViewMessageEvent) => {
-    const message = parseWebMessage(event.nativeEvent.data);
-
-    if (!message) {
-      return;
-    }
-
-    dispatch(addSaving(message.payload.amount));
-  };
-
-  useEffect(() => {
+  const sendSavedValue = useCallback(() => {
     if (!isWebViewLoaded.current) {
       return;
     }
@@ -102,16 +94,48 @@ export function SavingsWebView() {
     webViewRef.current?.postMessage(createSavingUpdatedMessage(saved));
   }, [saved]);
 
+  const handleAddSaving = useCallback(
+    async (amount: number) => {
+      const confirmed = await showConfirmDialog({
+        title: 'Add saving',
+        message: `Do you want to add €${amount} to your savings?`,
+      });
+
+      if (!confirmed) {
+        return;
+      }
+
+      dispatch(addSaving(amount));
+    },
+    [dispatch],
+  );
+
+  const handleMessage = useCallback(
+    async (event: WebViewMessageEvent) => {
+      const message = parseWebMessage(event.nativeEvent.data);
+
+      if (!message) {
+        return;
+      }
+
+      await handleAddSaving(message.payload.amount);
+    },
+    [handleAddSaving],
+  );
+
+  useEffect(() => {
+    sendSavedValue();
+  }, [sendSavedValue]);
+
   const handleLoadEnd = () => {
     isWebViewLoaded.current = true;
-
-    webViewRef.current?.postMessage(createSavingUpdatedMessage(saved));
+    sendSavedValue();
   };
 
   return (
     <WebViewComponent
       ref={webViewRef}
-      source={{ uri: WEB_APP_URL }}
+      source={{ uri: SAVINGS_WEB_URL }}
       onMessage={handleMessage}
       onLoadEnd={handleLoadEnd}
       style={styles.container}

@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@adrianmvpdev/react-native-savings": "file:../library",
     "@react-native/new-app-screen": "0.86.0",
     "@reduxjs/toolkit": "^2.12.0",
     "react": "19.2.3",
