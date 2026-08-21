@@ -1,4 +1,4 @@
-import { showConfirmDialog } from '@adrianmvpdev/react-native-savings';
+import { showConfirmDialog } from '../../../../../library/lib/typescript/src';
 
 import { confirmSaving } from '../savingsConfirmation';
 

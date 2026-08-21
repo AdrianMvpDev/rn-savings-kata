@@ -11,7 +11,7 @@ jest.mock('../NativeReactNativeSavings', () => ({
   },
 }));
 
-import { showConfirmDialog } from '../index';
+import { notifyGoalCompleted, showConfirmDialog } from '../index';
 
 describe('showConfirmDialog', () => {
   it('calls the native module with title and message', async () => {
@@ -39,5 +39,10 @@ describe('showConfirmDialog', () => {
     });
 
     expect(result).toBe(false);
+  });
+
+  it('exports the completion notification API', () => {
+    expect(notifyGoalCompleted).toBeDefined();
+    expect(typeof notifyGoalCompleted).toBe('function');
   });
 });

@@ -4,6 +4,9 @@ import { addSavingUseCase } from '../container/savings';
 
 import { Money } from '../../domain/Money';
 import { SavingsGoal } from '../../domain/SavingsGoal';
+import { NativeSavingsNotification } from '../native/savingsNotification';
+
+const nativeSavingsNotification = new NativeSavingsNotification();
 
 type SavingsRootState = {
   savings: {
@@ -34,6 +37,12 @@ export const addSaving = createAsyncThunk<
     savingsGoal,
     Money.create(amount),
   );
+
+  if (result.completed) {
+    console.log('GOAL COMPLETED FROM THUNK');
+
+    await nativeSavingsNotification.notifyGoalCompleted('Savings');
+  }
 
   return {
     saved: result.savingsGoal.saved.amount,

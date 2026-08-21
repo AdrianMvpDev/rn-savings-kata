@@ -9,3 +9,7 @@ export function showConfirmDialog({
 }): Promise<boolean> {
   return ReactNativeSavings.showConfirmDialog(title, message);
 }
+
+export function notifyGoalCompleted(goalName: string): Promise<void> {
+  return ReactNativeSavings.notifyGoalCompleted(goalName);
+}

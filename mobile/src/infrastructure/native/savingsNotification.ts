@@ -1,7 +1,11 @@
-import type { SavingsNotification } from '../../application/SavingsNotification';
+import { notifyGoalCompleted } from '@adrianmvpdev/react-native-savings';
 
-export class NativeSavingsNotification implements SavingsNotification {
-  async notifyGoalCompleted(goalName: string): Promise<void> {
-    console.log(`Savings goal completed: ${goalName}`);
+export class NativeSavingsNotification {
+  async notifyGoalCompleted(goalName: string) {
+    console.log('CALLING NATIVE NOTIFICATION', goalName);
+
+    await notifyGoalCompleted(goalName);
+
+    console.log('NATIVE NOTIFICATION FINISHED');
   }
 }
